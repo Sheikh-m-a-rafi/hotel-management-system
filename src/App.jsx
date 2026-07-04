@@ -17,6 +17,7 @@ import About from './pages/About';
 import Experiences from './pages/Experiences';
 import { useUser, useAuth } from '@clerk/clerk-react';
 import { supabase } from './supabase';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 const ProtectedRoute = ({ children }) => {
   const { isSignedIn, isLoaded } = useAuth();
@@ -103,6 +104,7 @@ export const App = () => {
       </div>
       
       {!isOwnerPath && <Footer />}
+      <SpeedInsights />
     </div>
   )
 }
